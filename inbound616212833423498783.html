@@ -1,0 +1,48 @@
+<p>&lt;!DOCTYPE html&gt;<br />&lt;html lang="en"&gt;<br />&lt;head&gt;<br /> &lt;meta charset="UTF-8" /&gt;<br /> &lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /&gt;<br /> &lt;title&gt;Will you be my Valentine?&lt;/title&gt;</p>
+<p>&lt;!-- Confetti library --&gt;<br /> &lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"&gt;&lt;/script&gt;</p>
+<p>&lt;style&gt;<br /> :root {<br /> --bg1: #ffd6e7;<br /> --bg2: #ffeef6;<br /> --card: #ffffffcc;<br /> --yes: #ff3b7a;<br /> --yesHover: #ff1f68;<br /> }</p>
+<p>* { box-sizing: border-box; }</p>
+<p>body {<br /> margin: 0;<br /> min-height: 100svh;<br /> display: grid;<br /> place-items: center;<br /> background: radial-gradient(circle at top, var(--bg2), var(--bg1));<br /> font-family: system-ui, sans-serif;<br /> overflow: hidden;<br /> padding: 16px;<br /> }</p>
+<p>/* FULL-SCREEN CONFETTI CANVAS */<br /> #confettiCanvas {<br /> position: fixed;<br /> inset: 0;<br /> width: 100vw;<br /> height: 100vh;<br /> pointer-events: none;<br /> z-index: 9999;<br /> }</p>
+<p>.card {<br /> width: min(720px, 92vw);<br /> padding: 26px 22px;<br /> background: var(--card);<br /> backdrop-filter: blur(10px);<br /> border-radius: 22px;<br /> text-align: center;<br /> box-shadow: 0 18px 60px rgba(0,0,0,.15);<br /> }</p>
+<p>.art {<br /> width: min(260px, 80vw);<br /> margin: 0 auto 10px;<br /> display: block;<br /> filter: drop-shadow(0 10px 14px rgba(0,0,0,.12));<br /> }</p>
+<p>h1 {<br /> font-size: clamp(26px, 4vw, 44px);<br /> margin: 12px 0 18px;<br /> }</p>
+<p>.button-zone {<br /> position: relative;<br /> width: min(520px, 92%);<br /> height: 150px;<br /> margin: 0 auto;<br /> touch-action: none;<br /> }</p>
+<p>button {<br /> position: absolute;<br /> top: 50%;<br /> transform: translateY(-50%);<br /> padding: 16px 24px;<br /> font-size: 18px;<br /> font-weight: 800;<br /> border-radius: 999px;<br /> border: none;<br /> cursor: pointer;<br /> box-shadow: 0 10px 24px rgba(0,0,0,.14);<br /> user-select: none;<br /> -webkit-tap-highlight-color: transparent;<br /> transition: transform .12s ease, background .12s ease;<br /> }</p>
+<p>#yesBtn {<br /> left: 18%;<br /> background: var(--yes);<br /> color: #fff;<br /> }<br /> #yesBtn:hover { background: var(--yesHover); }</p>
+<p>#noBtn {<br /> left: 62%;<br /> background: #e5e7eb;<br /> color: #111827;<br /> }</p>
+<p>.hint {<br /> margin-top: 10px;<br /> font-size: 13px;<br /> opacity: .7;<br /> }</p>
+<p>.result {<br /> display: none;<br /> margin-top: 18px;<br /> animation: pop .35s ease;<br /> }</p>
+<p>.result h2 {<br /> font-size: clamp(30px, 4.5vw, 46px);<br /> margin: 10px 0;<br /> }</p>
+<p>.fireworks {<br /> width: min(380px, 90vw);<br /> margin: 0 auto;<br /> display: block;<br /> }</p>
+<p>@keyframes pop {<br /> from { transform: scale(.96); opacity: 0; }<br /> to { transform: scale(1); opacity: 1; }<br /> }<br /> &lt;/style&gt;<br />&lt;/head&gt;</p>
+<p>&lt;body&gt;<br /> &lt;canvas id="confettiCanvas"&gt;&lt;/canvas&gt;</p>
+<p>&lt;main class="card"&gt;<br /> &lt;!-- ANIMAL WITH HEART --&gt;<br /> &lt;svg class="art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"&gt;<br /> &lt;defs&gt;<br /> &lt;linearGradient id="fur" x1="0" x2="1"&gt;<br /> &lt;stop offset="0" stop-color="#f7c7a1"/&gt;<br /> &lt;stop offset="1" stop-color="#f2a97b"/&gt;<br /> &lt;/linearGradient&gt;<br /> &lt;linearGradient id="heart" x1="0" x2="1"&gt;<br /> &lt;stop offset="0" stop-color="#ff4d7d"/&gt;<br /> &lt;stop offset="1" stop-color="#ff1f68"/&gt;<br /> &lt;/linearGradient&gt;<br /> &lt;/defs&gt;</p>
+<p>&lt;path d="M250 50 C250 33 270 25 282 38<br /> C294 25 314 33 314 50<br /> C314 78 282 92 282 106<br /> C282 92 250 78 250 50Z"<br /> fill="url(#heart)"/&gt;</p>
+<p>&lt;path d="M90 120 C90 70 140 40 190 60<br /> C240 40 290 70 290 120<br /> C290 180 240 210 190 210<br /> C140 210 90 180 90 120Z"<br /> fill="url(#fur)"/&gt;</p>
+<p>&lt;path d="M110 92 L95 55 L140 78 Z" fill="#f2a97b"/&gt;<br /> &lt;path d="M270 92 L285 55 L240 78 Z" fill="#f2a97b"/&gt;</p>
+<p>&lt;circle cx="160" cy="130" r="8"/&gt;<br /> &lt;circle cx="220" cy="130" r="8"/&gt;</p>
+<p>&lt;path d="M190 144 C186 144 182 148 182 152<br /> C182 160 190 164 190 170<br /> C190 164 198 160 198 152<br /> C198 148 194 144 190 144Z"<br /> fill="#ff7aa2"/&gt;<br /> &lt;/svg&gt;</p>
+<p>&lt;h1&gt;Kwynett will you be my valentine?&lt;/h1&gt;</p>
+<p>&lt;section class="button-zone" id="zone"&gt;<br /> &lt;button id="yesBtn"&gt;Yes&lt;/button&gt;<br /> &lt;button id="noBtn"&gt;No&lt;/button&gt;<br /> &lt;/section&gt;</p>
+<p>&lt;!-- HINT --&gt;<br /> &lt;div class="hint" id="hint"&gt;&ldquo;No&rdquo; seems a bit shy 😈&lt;/div&gt;</p>
+<p>&lt;section class="result" id="result"&gt;<br /> &lt;h2&gt;YAY! 🎉&lt;/h2&gt;<br /> &lt;img<br /> class="fireworks"<br /> src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"<br /> alt="Fireworks"<br /> /&gt;<br /> &lt;/section&gt;<br /> &lt;/main&gt;</p>
+<p>&lt;script&gt;<br /> const zone = document.getElementById("zone");<br /> const yesBtn = document.getElementById("yesBtn");<br /> const noBtn = document.getElementById("noBtn");<br /> const result = document.getElementById("result");<br /> const hint = document.getElementById("hint");</p>
+<p>/* ---------- CONFETTI ---------- */<br /> const confettiCanvas = document.getElementById("confettiCanvas");</p>
+<p>function resizeConfettiCanvas() {<br /> const dpr = Math.max(1, window.devicePixelRatio || 1);<br /> confettiCanvas.width = Math.floor(window.innerWidth * dpr);<br /> confettiCanvas.height = Math.floor(window.innerHeight * dpr);<br /> confettiCanvas.style.width = "100vw";<br /> confettiCanvas.style.height = "100vh";<br /> }</p>
+<p>resizeConfettiCanvas();<br /> window.addEventListener("resize", resizeConfettiCanvas);<br /> window.addEventListener("orientationchange", () =&gt; setTimeout(resizeConfettiCanvas, 150));</p>
+<p>const confettiInstance = confetti.create(confettiCanvas, {<br /> resize: false,<br /> useWorker: true<br /> });</p>
+<p>function fullScreenConfetti() {<br /> const end = Date.now() + 1600;</p>
+<p>(function frame() {<br /> confettiInstance({<br /> particleCount: 12,<br /> spread: 90,<br /> startVelocity: 45,<br /> ticks: 180,<br /> origin: { x: Math.random(), y: Math.random() * 0.3 }<br /> });<br /> if (Date.now() &lt; end) requestAnimationFrame(frame);<br /> })();</p>
+<p>setTimeout(() =&gt; {<br /> confettiInstance({<br /> particleCount: 300,<br /> spread: 140,<br /> startVelocity: 60,<br /> ticks: 220,<br /> origin: { x: 0.5, y: 0.55 }<br /> });<br /> }, 300);<br /> }</p>
+<p>/* ---------- YES BUTTON GROWS ---------- */<br /> let yesScale = 1;<br /> function growYes() {<br /> yesScale = Math.min(2.2, yesScale + 0.1);<br /> yesBtn.style.transform = `translateY(-50%) scale(${yesScale})`;<br /> }</p>
+<p>/* ---------- NO BUTTON RUNS AWAY ---------- */<br /> function clamp(n, min, max) {<br /> return Math.max(min, Math.min(max, n));<br /> }</p>
+<p>function moveNo(px, py) {<br /> const z = zone.getBoundingClientRect();<br /> const b = noBtn.getBoundingClientRect();</p>
+<p>let dx = (b.left + b.width / 2) - px;<br /> let dy = (b.top + b.height / 2) - py;<br /> let mag = Math.hypot(dx, dy) || 1;<br /> dx /= mag;<br /> dy /= mag;</p>
+<p>let newLeft = (b.left - z.left) + dx * 150;<br /> let newTop = (b.top - z.top) + dy * 150;</p>
+<p>newLeft = clamp(newLeft, 0, z.width - b.width);<br /> newTop = clamp(newTop, 0, z.height - b.height);</p>
+<p>noBtn.style.left = newLeft + "px";<br /> noBtn.style.top = newTop + "px";<br /> noBtn.style.transform = "none";</p>
+<p>growYes();<br /> }</p>
+<p>zone.addEventListener("pointermove", e =&gt; {<br /> const b = noBtn.getBoundingClientRect();<br /> const d = Math.hypot(<br /> (b.left + b.width / 2) - e.clientX,<br /> (b.top + b.height / 2) - e.clientY<br /> );<br /> if (d &lt; 140) moveNo(e.clientX, e.clientY);<br /> });</p>
+<p>noBtn.addEventListener("click", e =&gt; e.preventDefault());</p>
+<p>/* ---------- YES CLICK ---------- */<br /> yesBtn.addEventListener("click", () =&gt; {<br /> zone.style.display = "none";<br /> hint.style.display = "none"; // HIDE THE HINT<br /> result.style.display = "block";<br /> resizeConfettiCanvas();<br /> fullScreenConfetti();<br /> });<br /> &lt;/script&gt;<br />&lt;/body&gt;<br />&lt;/html&gt;</p>
